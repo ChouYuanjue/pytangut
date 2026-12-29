@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytangut"
+version = "0.1.0"
+description = "A pure-Python computational linguistics and philology toolkit for the Tangut language"
+readme = "README.md"
+license = "MIT AND CC-BY-SA-4.0 AND Apache-2.0"
+license-files = [
+    "LICENSE",
+    "licenses/TANGUTDATA-MIT.txt",
+    "licenses/OPENCC-APACHE-2.0.txt",
+    "licenses/CC-BY-SA-4.0.txt",
+]
+requires-python = ">=3.10"
+authors = [
+    { name = "Runcheng Zhang" },
+]
+keywords = [
+    "tangut",
+    "xixia",
+    "computational-linguistics",
+    "digital-humanities",
+    "historical-linguistics",
+    "nlp",
+    "universal-dependencies",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+phonology = [
+    "pyfoma>=1.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "build>=1.2",
+]
+
+[project.scripts]
+pytangut = "pytangut.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ChouYuanjue/pytangut"
+Repository = "https://github.com/ChouYuanjue/pytangut"
+Issues = "https://github.com/ChouYuanjue/pytangut/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pytangut = ["py.typed", "data/*.gz", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
